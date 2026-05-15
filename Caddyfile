@@ -1,0 +1,33 @@
+{
+	auto_https disable_redirects
+}
+
+:8080 {
+	handle_path /ca/* {
+		root * /certs
+		file_server
+	}
+
+	handle {
+		redir https://{$LAN_HOST:lan-video.local}:{$HTTPS_PORT}{uri} 308
+	}
+}
+
+:3443 {
+	tls /certs/server.crt /certs/server.key
+	encode gzip zstd
+
+	handle_path /ca/* {
+		root * /certs
+		file_server
+	}
+
+	@livekit path /rtc* /validate* /twirp*
+	handle @livekit {
+		reverse_proxy host.docker.internal:7880
+	}
+
+	handle {
+		reverse_proxy app:3000
+	}
+}

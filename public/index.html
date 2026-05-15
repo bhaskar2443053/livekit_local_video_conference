@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <title>LAN Video Conference</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="join-panel" class="join-panel" aria-labelledby="join-title">
+        <div class="join-copy">
+          <p class="eyebrow">Local network</p>
+          <h1 id="join-title">Video conference</h1>
+        </div>
+
+        <form id="join-form" class="join-form">
+          <label for="room-name">Room</label>
+          <input id="room-name" name="room" autocomplete="off" inputmode="text" pattern="[A-Za-z0-9_-]{1,64}" required>
+
+          <label for="display-name">Name</label>
+          <input id="display-name" name="name" autocomplete="name" maxlength="64" required>
+
+          <button id="join-button" class="primary-action" type="submit">Join room</button>
+        </form>
+      </section>
+
+      <section id="meeting" class="meeting" hidden>
+        <header class="meeting-header">
+          <div>
+            <p id="room-label" class="room-label"></p>
+            <p id="participant-count" class="participant-count">0 participants</p>
+          </div>
+
+          <button id="copy-button" class="header-button" type="button">Copy link</button>
+        </header>
+
+        <section id="video-grid" class="video-layout" aria-label="Participants">
+          <div id="video-stage" class="video-stage"></div>
+          <div id="thumbnail-strip" class="thumbnail-strip"></div>
+        </section>
+
+        <footer class="control-bar">
+          <button id="mic-button" class="control-button" type="button" disabled>
+            <span class="control-icon" aria-hidden="true">M</span>
+            <span class="control-label">Mic off</span>
+          </button>
+          <button id="camera-button" class="control-button" type="button" disabled>
+            <span class="control-icon" aria-hidden="true">C</span>
+            <span class="control-label">Camera off</span>
+          </button>
+          <button id="resume-audio-button" class="control-button attention" type="button" hidden>
+            <span class="control-icon" aria-hidden="true">A</span>
+            <span class="control-label">Audio</span>
+          </button>
+          <button id="leave-button" class="control-button danger" type="button">
+            <span class="control-icon" aria-hidden="true">L</span>
+            <span class="control-label">Leave</span>
+          </button>
+        </footer>
+      </section>
+
+      <div id="audio-sink" hidden></div>
+      <div id="status" class="status" role="status" aria-live="polite">Ready</div>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
